@@ -81,8 +81,7 @@ export function FavoritesView() {
   return (
     <div className="space-y-6">
       <p role="status" className="text-sm text-ink-muted">
-        {countries.length === 1 ? "1 saved country" : `${countries.length} saved countries`}, newest
-        first
+        {pluralize(countries.length, "saved country", "saved countries")}, newest first
       </p>
       <CountryGrid countries={countries} />
     </div>
