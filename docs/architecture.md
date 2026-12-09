@@ -76,17 +76,28 @@ src/
 
 ## Design
 
-Paleta "atlas" fria, com modo escuro automático (`prefers-color-scheme`):
+Visual de "poster de trilha": a paleta vem de uma serigrafia de montanha ao pôr do sol (papel creme, colinas em sálvia, silhueta verde-floresta e um sol mostarda), e o layout segue o estilo de sites de viagem (hero com ilustração, cartão de busca flutuando, ícones de categoria em círculos, cartões altos com foto e um painel escuro de chamada). Tem modo escuro automático (`prefers-color-scheme`).
 
-| Token                             | Uso                           |
-| --------------------------------- | ----------------------------- |
-| `ink` / `ink-muted`               | texto principal e secundário  |
-| `paper` / `surface`               | fundo da página e dos cartões |
-| `contour` / `contour-strong`      | bordas e divisórias           |
-| `sea` / `sea-strong` / `sea-soft` | links, botões, foco e seleção |
-| `pin` / `pin-soft`                | favoritos                     |
+| Token                                        | Uso                                                           |
+| -------------------------------------------- | ------------------------------------------------------------- |
+| `paper` / `surface` / `hero`                 | fundo da página, dos cartões e do hero                        |
+| `ink` / `ink-muted`                          | texto principal e secundário                                  |
+| `line` / `line-strong`                       | bordas e divisórias                                           |
+| `moss`                                       | links, foco e seleção em fundos claros                        |
+| `forest` / `forest-strong` / `on-forest`     | painéis escuros, rodapé, etiquetas e sobreposições            |
+| `sage` / `sage-mist` / `sage-soft`           | ilustrações e círculos de ícone (nunca texto)                 |
+| `sun` / `sun-strong` / `on-sun` / `sun-soft` | a ação principal de cada tela, estrelas e números de destaque |
 
-Os títulos usam Bricolage Grotesque e o texto usa Public Sans. O destaque visual é a faixa com as cores reais da bandeira na página de cada país (`FlagPalette`). O resto da interface é contido de propósito.
+Regras:
+
+- **Um botão sol por tela** (`Button` primary): é a ação principal. Texto sobre o sol é sempre `on-sun` (escuro), nunca branco.
+- **Texto sobre bandeiras** fica num degradê floresta (cartões de país), para manter o contraste com qualquer bandeira.
+- **Raios**: `rounded-card` (20 px) em cartões, `rounded-panel` (32 px) em hero e painéis, `rounded-full` em botões, etiquetas e ícones.
+- **Ilustrações** (`components/illustrations/landscape.tsx`) são SVG chapados com cores dos tokens, decorativos (`aria-hidden`).
+
+Peças principais: `Landscape`/`Sky`/`WaveEdge` (hero), cartão de busca e `RegionFilter` com ícones (lista), `CountryCard`, `CtaPanel` (painel floresta com uma ação: "Keep exploring" no país, favoritos vazios, busca sem resultado) e `BrandMark` (sol atrás de um pico, também usado no favicon).
+
+Os títulos usam Bricolage Grotesque e o texto usa Public Sans.
 
 ## Qualidade
 

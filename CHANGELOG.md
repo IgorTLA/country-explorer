@@ -15,7 +15,7 @@ Reescrita completa: nova arquitetura, nova API e novo visual.
 - Next.js 15.3 → 16.5 e React 19.1 → 19.3; TypeScript 6; ESLint CLI no lugar de `next lint`
 - API REST Countries v3.1 (depreciada) → v5, com chave só no servidor e cache de 24 h
 - Páginas reescritas como Server Components, com código organizado por funcionalidade (`src/features`)
-- Sass → Tailwind CSS v4, com novo design (paleta "atlas", modo escuro, Bricolage Grotesque + Public Sans)
+- Sass → Tailwind CSS v4, com nova identidade visual: paleta de "poster de trilha" (creme, sálvia, verde-floresta e sol mostarda), hero ilustrado, cartão de busca, ícones de região, cartões altos com a bandeira e painéis de chamada; modo escuro; Bricolage Grotesque + Public Sans; nova marca e favicon
 - Busca, filtro e ordenação feitos no navegador sobre a lista em cache, com filtros na URL e debounce de 300 ms
 - Página de país movida para `/countries/[code]` (`/country/[code]` redireciona)
 - Favoritos com `useSyncExternalStore` (os favoritos já salvos são migrados) e toasts com sonner
