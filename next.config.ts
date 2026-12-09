@@ -1,14 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  reactStrictMode: false,
+  reactStrictMode: true,
   output: "standalone",
   async redirects() {
     return [
       {
         source: "/",
         destination: "/countries",
-        permanent: true,
+        permanent: false,
       },
     ];
   },
