@@ -23,6 +23,10 @@ describe("parseCountries", () => {
     });
     expect(country.flag.svg).toMatch(/\.svg$/);
     expect(country.flag.description).toContain("maple leaf");
+    expect(country.flag.palette).toEqual([
+      { hex: "#ff181b", proportion: expect.closeTo(0.634, 3) },
+      { hex: "#fcfaf5", proportion: expect.closeTo(0.359, 3) },
+    ]);
   });
 
   it("fills defaults when optional fields are missing", () => {
@@ -39,7 +43,7 @@ describe("parseCountries", () => {
       areaKm2: null,
       languages: [],
       borders: [],
-      flag: { svg: "", description: null },
+      flag: { svg: "", description: null, palette: [] },
     });
   });
 

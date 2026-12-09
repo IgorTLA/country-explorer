@@ -1,6 +1,9 @@
 import type { Country } from "../types";
 import { apiCountrySchema, type ApiCountry } from "./schema";
 
+/** Cores que ocupam menos que isso da bandeira são ruído de serrilhado e são descartadas. */
+const MIN_COLOR_PROPORTION = 0.02;
+
 const emptyToNull = (value: string | null | undefined) => (value ? value : null);
 
 /** Converte um país da REST Countries v5 para o formato da aplicação. */
@@ -15,6 +18,10 @@ export function mapCountry(api: ApiCountry): Country {
       png: api.flag.url_png,
       emoji: api.flag.emoji,
       description: emptyToNull(api.flag.description),
+      palette: (api.flag.colors?.palette ?? [])
+        .filter((color) => color.proportion >= MIN_COLOR_PROPORTION)
+        .sort((a, b) => b.proportion - a.proportion)
+        .map(({ hex, proportion }) => ({ hex: hex.toLowerCase(), proportion })),
     },
     capitals: (api.capitals ?? []).map((capital) => capital.name),
     region: api.region,

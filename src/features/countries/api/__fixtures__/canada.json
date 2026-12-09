@@ -16,7 +16,43 @@
     "emoji": "🇨🇦",
     "url_png": "https://flags.restcountries.com/v5/w640/ca.png",
     "url_svg": "https://flags.restcountries.com/v5/svg/ca.svg",
-    "description": "The flag of Canada is composed of a red vertical band on the hoist and fly sides and a central white square that is twice the width of the vertical bands. A large eleven-pointed red maple leaf is centered in the white square."
+    "description": "The flag of Canada is composed of a red vertical band on the hoist and fly sides and a central white square that is twice the width of the vertical bands. A large eleven-pointed red maple leaf is centered in the white square.",
+    "colors": {
+      "palette": [
+        {
+          "hex": "#fcfaf5",
+          "proportion": 0.35886481537992065
+        },
+        {
+          "hex": "#ff181b",
+          "proportion": 0.6341165700335673
+        },
+        {
+          "hex": "#ff8d94",
+          "proportion": 0.00183094293561184
+        },
+        {
+          "hex": "#ff9ea3",
+          "proportion": 0.0012206286237412267
+        },
+        {
+          "hex": "#ffbbbd",
+          "proportion": 0.00183094293561184
+        },
+        {
+          "hex": "#ff7a6b",
+          "proportion": 0.00091547146780592
+        },
+        {
+          "hex": "#ff5c4f",
+          "proportion": 0.0012206286237412267
+        },
+        {
+          "hex": "#f27400",
+          "proportion": 0
+        }
+      ]
+    }
   },
   "capitals": [
     {
@@ -37,9 +73,7 @@
   ],
   "region": "Americas",
   "subregion": "North America",
-  "continents": [
-    "North America"
-  ],
+  "continents": ["North America"],
   "population": 41798407,
   "area": {
     "kilometers": 9984670,
@@ -72,23 +106,10 @@
       "symbol": "$"
     }
   ],
-  "borders": [
-    "USA"
-  ],
-  "timezones": [
-    "UTC-08:00",
-    "UTC-07:00",
-    "UTC-06:00",
-    "UTC-05:00",
-    "UTC-04:00",
-    "UTC-03:30"
-  ],
-  "tlds": [
-    ".ca"
-  ],
-  "calling_codes": [
-    "1"
-  ],
+  "borders": ["USA"],
+  "timezones": ["UTC-08:00", "UTC-07:00", "UTC-06:00", "UTC-05:00", "UTC-04:00", "UTC-03:30"],
+  "tlds": [".ca"],
+  "calling_codes": ["1"],
   "landlocked": false,
   "classification": {
     "un_member": true

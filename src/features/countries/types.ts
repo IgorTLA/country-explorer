@@ -11,6 +11,8 @@ export type Country = {
     emoji: string;
     /** Descrição textual da bandeira, usada como texto alternativo. */
     description: string | null;
+    /** Cores da bandeira, da mais presente para a menos presente. */
+    palette: FlagColor[];
   };
   capitals: string[];
   region: string;
@@ -37,6 +39,12 @@ export type Country = {
   };
   summary: string | null;
   governmentType: string | null;
+};
+
+export type FlagColor = {
+  hex: string;
+  /** Fração da bandeira ocupada pela cor, de 0 a 1. */
+  proportion: number;
 };
 
 export type Currency = {

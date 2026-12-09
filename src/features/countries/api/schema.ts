@@ -23,8 +23,16 @@ export const apiCountrySchema = z.object({
       url_png: z.string().catch(""),
       url_svg: z.string().catch(""),
       description: nullableString,
+      colors: z
+        .object({
+          palette: z
+            .array(z.object({ hex: z.string().regex(/^#[0-9a-f]{6}$/i), proportion: z.number() }))
+            .catch([]),
+        })
+        .nullish()
+        .catch(null),
     })
-    .catch({ emoji: "", url_png: "", url_svg: "", description: null }),
+    .catch({ emoji: "", url_png: "", url_svg: "", description: null, colors: null }),
   capitals: z
     .array(z.object({ name: z.string() }))
     .nullish()
@@ -33,10 +41,7 @@ export const apiCountrySchema = z.object({
   subregion: nullableString,
   continents: stringList.optional(),
   population: z.number().catch(0),
-  area: z
-    .object({ kilometers: z.number().nullish() })
-    .nullish()
-    .catch(null),
+  area: z.object({ kilometers: z.number().nullish() }).nullish().catch(null),
   languages: z
     .array(z.object({ name: z.string() }))
     .nullish()
@@ -64,10 +69,7 @@ export const apiCountrySchema = z.object({
     .object({ driving_side: z.enum(["left", "right"]).nullish().catch(null) })
     .nullish()
     .catch(null),
-  coordinates: z
-    .object({ lat: z.number(), lng: z.number() })
-    .nullish()
-    .catch(null),
+  coordinates: z.object({ lat: z.number(), lng: z.number() }).nullish().catch(null),
   links: z
     .object({
       google_maps: nullableString,
@@ -77,10 +79,7 @@ export const apiCountrySchema = z.object({
     })
     .nullish()
     .catch(null),
-  descriptions: z
-    .object({ short: nullableString })
-    .nullish()
-    .catch(null),
+  descriptions: z.object({ short: nullableString }).nullish().catch(null),
   government_type: nullableString,
 });
 
@@ -108,6 +107,7 @@ export const RESPONSE_FIELDS = [
   "flag.url_png",
   "flag.url_svg",
   "flag.description",
+  "flag.colors.palette",
   "capitals",
   "region",
   "subregion",
