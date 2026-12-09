@@ -23,7 +23,7 @@ export function FlagPalette({ palette, countryName, className }: FlagPaletteProp
     <figure className={cn("space-y-2", className)}>
       <div
         aria-hidden
-        className="flex h-4 overflow-hidden rounded-full ring-1 ring-contour ring-inset"
+        className="flex h-4 overflow-hidden rounded-full ring-1 ring-line ring-inset"
       >
         {colors.map((color) => (
           <div
@@ -39,7 +39,7 @@ export function FlagPalette({ palette, countryName, className }: FlagPaletteProp
           <span key={color.hex} className="inline-flex items-center gap-1.5 tabular-nums">
             <span
               aria-hidden
-              className="size-3 rounded-full ring-1 ring-contour-strong"
+              className="size-3 rounded-full ring-1 ring-line-strong"
               style={{ backgroundColor: color.hex }}
             />
             <span className="sr-only">{color.hex}</span>

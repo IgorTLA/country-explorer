@@ -8,7 +8,7 @@ const meta = {
   component: Button,
   args: { children: "Browse countries", onClick: fn() },
   argTypes: {
-    variant: { control: "inline-radio", options: ["primary", "secondary", "ghost"] },
+    variant: { control: "inline-radio", options: ["primary", "secondary", "outline", "ghost"] },
     size: { control: "inline-radio", options: ["sm", "md", "icon"] },
   },
 } satisfies Meta<typeof Button>;
@@ -21,6 +21,8 @@ export const Primary: Story = {};
 export const Secondary: Story = {
   args: { variant: "secondary", children: "Clear search and filters" },
 };
+
+export const Outline: Story = { args: { variant: "outline", children: "Read on Wikipedia" } };
 
 export const Ghost: Story = { args: { variant: "ghost", children: "Cancel" } };
 

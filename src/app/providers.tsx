@@ -22,7 +22,14 @@ export function Providers({ children }: { children: ReactNode }) {
         position="bottom-center"
         theme="system"
         closeButton
-        toastOptions={{ classNames: { toast: "font-sans" } }}
+        toastOptions={{
+          // Toast floresta com a ação em sol, como o resto da marca.
+          classNames: {
+            toast: "font-sans !rounded-2xl !border-0 !bg-forest !text-on-forest !shadow-float",
+            actionButton: "!rounded-full !bg-sun !px-3 !font-semibold !text-on-sun",
+            closeButton: "!border-line !bg-surface !text-ink",
+          },
+        }}
       />
     </QueryClientProvider>
   );
