@@ -13,7 +13,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     env:
-      RESTCOUNTRIES_API_KEY: ${{ secrets.RESTCOUNTRIES_API_KEY || 'rc_live_demo' }}
+      # Sem o secret, o build usa a chave demo (dados de exemplo), o que basta para validar.
+      RESTCOUNTRIES_API_KEY: ${{ secrets.RESTCOUNTRIES_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,4 +26,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:storybook
       - run: npm run build
+      - run: npm run build-storybook -- --quiet

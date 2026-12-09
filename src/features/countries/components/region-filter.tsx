@@ -34,7 +34,7 @@ export function RegionFilter({ regions, total, value, onChange }: RegionFilterPr
             )}
           >
             {option.label}
-            <span className={cn("tabular-nums", selected ? "text-paper/75" : "text-ink-muted/80")}>
+            <span className={cn("tabular-nums", selected ? "text-paper" : "text-ink-muted")}>
               {option.count}
             </span>
           </button>

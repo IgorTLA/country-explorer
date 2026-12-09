@@ -20,7 +20,7 @@ export function Input({ icon, className, ...props }: InputProps) {
       <input
         className={cn(
           "h-12 w-full rounded-md border border-contour bg-surface px-4 text-base text-ink",
-          "placeholder:text-ink-muted/80 hover:border-contour-strong",
+          "placeholder:text-ink-muted hover:border-contour-strong",
           "focus-visible:border-sea focus-visible:ring-2 focus-visible:ring-sea/30 focus-visible:outline-none",
           icon && "pl-10",
           className,
