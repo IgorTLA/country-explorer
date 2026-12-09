@@ -54,6 +54,12 @@ export function mapCountry(api: ApiCountry): Country {
   };
 }
 
+/** Territórios sem código alfa-3 (ex.: Abkhazia) não têm página própria: ficam de fora. */
+function hasAlpha3Code(object: unknown): boolean {
+  const codes = (object as { codes?: { alpha_3?: unknown } } | null)?.codes;
+  return typeof codes?.alpha_3 === "string" && /^[a-z]{3}$/i.test(codes.alpha_3);
+}
+
 /**
  * Valida e converte uma lista vinda da API. Itens inválidos são descartados
  * (e reportados) em vez de quebrar a lista inteira.
@@ -61,6 +67,7 @@ export function mapCountry(api: ApiCountry): Country {
 export function parseCountries(objects: unknown[]): Country[] {
   const countries: Country[] = [];
   for (const object of objects) {
+    if (!hasAlpha3Code(object)) continue;
     const result = apiCountrySchema.safeParse(object);
     if (result.success) {
       countries.push(mapCountry(result.data));

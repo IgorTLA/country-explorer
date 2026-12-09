@@ -50,9 +50,22 @@ describe("parseCountries", () => {
   it("skips invalid items instead of failing the whole list", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-    const countries = parseCountries([canada, { names: {} }, null]);
+    const countries = parseCountries([canada, { names: {}, codes: { alpha_3: "XYZ" } }]);
 
     expect(countries.map((c) => c.code)).toEqual(["CAN"]);
-    expect(warn).toHaveBeenCalledTimes(2);
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it("silently skips territories without an alpha-3 code", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    const countries = parseCountries([
+      canada,
+      { ...canada, names: { common: "Abkhazia" }, codes: { alpha_2: "", alpha_3: "" } },
+      null,
+    ]);
+
+    expect(countries.map((c) => c.code)).toEqual(["CAN"]);
+    expect(warn).not.toHaveBeenCalled();
   });
 });

@@ -31,10 +31,8 @@ describe("fetchAllCountries", () => {
   it("requests every page using the total from the first one", async () => {
     fetchMock.mockImplementation(async (input) => {
       const offset = Number(new URL(String(input)).searchParams.get("offset"));
-      return page(
-        [country(`C${String(offset / PAGE_SIZE).padStart(2, "0")}`, `Country ${offset}`)],
-        250,
-      );
+      const code = `CA${"ABC"[offset / PAGE_SIZE]}`;
+      return page([country(code, `Country ${offset}`)], 250);
     });
 
     const countries = await fetchAllCountries();
@@ -44,7 +42,7 @@ describe("fetchAllCountries", () => {
       new URL(String(input)).searchParams.get("offset"),
     );
     expect(offsets).toEqual(["0", "100", "200"]);
-    expect(countries.map((c) => c.code)).toEqual(["C00", "C01", "C02"]);
+    expect(countries.map((c) => c.code)).toEqual(["CAA", "CAB", "CAC"]);
   });
 
   it("sends the API key as a bearer token and asks only for the fields it uses", async () => {
