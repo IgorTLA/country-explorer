@@ -46,7 +46,7 @@ export const LongName: Story = {
 export const ToggleFavorite: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const button = canvas.getByRole("button", { name: "Add Canada to favorites" });
+    const button = canvas.getByRole("button", { name: "Save Canada to favorites" });
     await expect(button).toHaveAttribute("aria-pressed", "false");
 
     await userEvent.click(button);

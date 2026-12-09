@@ -6,15 +6,23 @@ type CountryFlagProps = {
   country: Pick<CountrySummary, "name" | "flag">;
   sizes: string;
   priority?: boolean;
+  /** "contain" mostra a bandeira inteira; "cover" preenche o quadro (cartões). */
+  fit?: "contain" | "cover";
   className?: string;
 };
 
-/** Bandeira em proporção 3:2 com fundo neutro (bandeiras têm proporções variadas). */
-export function CountryFlag({ country, sizes, priority, className }: CountryFlagProps) {
+/** Bandeira em proporção 3:2 sobre fundo sálvia (bandeiras têm proporções variadas). */
+export function CountryFlag({
+  country,
+  sizes,
+  priority,
+  fit = "contain",
+  className,
+}: CountryFlagProps) {
   const src = country.flag.png || country.flag.svg;
 
   return (
-    <div className={cn("relative aspect-[3/2] overflow-hidden bg-sea-soft", className)}>
+    <div className={cn("relative aspect-[3/2] overflow-hidden bg-sage-mist", className)}>
       {src ? (
         <Image
           src={src}
@@ -22,13 +30,13 @@ export function CountryFlag({ country, sizes, priority, className }: CountryFlag
           fill
           sizes={sizes}
           priority={priority}
-          className="object-contain"
+          className={fit === "cover" ? "object-cover" : "object-contain"}
         />
       ) : (
         <span
           role="img"
           aria-label={`Flag of ${country.name}`}
-          className="grid h-full place-items-center text-5xl"
+          className="grid h-full place-items-center text-6xl"
         >
           {country.flag.emoji || "🏳️"}
         </span>

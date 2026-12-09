@@ -33,7 +33,7 @@ export function useToggleFavorite() {
       });
     } else {
       favoritesStore.add(country.code);
-      toast.success(`Added ${country.name} to favorites`);
+      toast.success(`Saved ${country.name} to favorites`);
     }
   }, []);
 }

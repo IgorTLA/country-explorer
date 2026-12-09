@@ -29,7 +29,7 @@ export const Toggle: Story = {
       "true",
     );
     // O toast entra com animação: espera até ficar visível.
-    await waitFor(() => expect(body.getByText("Added Brazil to favorites")).toBeVisible());
+    await waitFor(() => expect(body.getByText("Saved Brazil to favorites")).toBeVisible());
     await expect(window.localStorage.getItem("favorites")).toContain("BRA");
   },
 };

@@ -1,12 +1,13 @@
 "use client";
 
-import { Search, SearchX } from "lucide-react";
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { ArrowUpDown, Search } from "lucide-react";
+import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { EmptyState } from "@/components/ui/empty-state";
+import { CtaPanel } from "@/components/ui/cta-panel";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { pluralize } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { useDebouncedValue } from "../hooks/use-debounced-value";
 import {
   DEFAULT_FILTERS,
@@ -21,6 +22,46 @@ import {
 import type { CountrySummary } from "../types";
 import { CountryGrid } from "./country-grid";
 import { RegionFilter } from "./region-filter";
+
+const fieldControl =
+  "h-7 rounded-none border-0 bg-transparent p-0 text-[15px] hover:border-0 focus-visible:ring-0";
+
+/** Campo do cartão de busca: ícone num círculo, rótulo visível e o controle. */
+function SearchField({
+  htmlFor,
+  label,
+  icon,
+  className,
+  children,
+}: {
+  htmlFor: string;
+  label: string;
+  icon: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={cn(
+        "flex h-16 items-center gap-3 rounded-2xl border border-line bg-paper px-3.5 transition-colors focus-within:border-moss focus-within:ring-2 focus-within:ring-moss/25 hover:border-line-strong",
+        className,
+      )}
+    >
+      <span
+        aria-hidden
+        className="grid size-9 shrink-0 place-items-center rounded-full bg-sage-soft text-moss [&_svg]:size-[18px]"
+      >
+        {icon}
+      </span>
+      <div className="min-w-0 flex-1">
+        <label htmlFor={htmlFor} className="block text-xs font-medium text-ink-muted">
+          {label}
+        </label>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 type CountryExplorerProps = {
   countries: CountrySummary[];
@@ -57,31 +98,37 @@ export function CountryExplorer({
   const isFiltered = filters.query.trim() !== "" || filters.region !== null;
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
-        <div>
-          <label htmlFor="country-search" className="sr-only">
-            Search countries
-          </label>
+    <div>
+      {/* Cartão de busca flutuando sobre a borda do hero. */}
+      <div className="relative mx-auto -mt-10 flex max-w-4xl flex-wrap gap-3 rounded-panel bg-surface p-3.5 shadow-float sm:-mt-14">
+        <SearchField
+          htmlFor="country-search"
+          label="Search countries"
+          icon={<Search />}
+          className="flex-[3_1_18rem]"
+        >
           <Input
             id="country-search"
             type="search"
-            icon={<Search className="size-5" />}
             placeholder="Search by country, capital or code"
             autoComplete="off"
             spellCheck={false}
             value={filters.query}
             onChange={(event) => update({ query: event.target.value })}
+            className={fieldControl}
           />
-        </div>
-        <div>
-          <label htmlFor="country-sort" className="sr-only">
-            Sort countries
-          </label>
+        </SearchField>
+        <SearchField
+          htmlFor="country-sort"
+          label="Sort by"
+          icon={<ArrowUpDown />}
+          className="flex-[1_1_13rem]"
+        >
           <Select
             id="country-sort"
             value={filters.sort}
             onChange={(event) => update({ sort: event.target.value as SortOrder })}
+            className={cn(fieldControl, "pr-7")}
           >
             {SORT_ORDERS.map((order) => (
               <option key={order} value={order}>
@@ -89,39 +136,38 @@ export function CountryExplorer({
               </option>
             ))}
           </Select>
-        </div>
+        </SearchField>
       </div>
 
-      <RegionFilter
-        regions={regions}
-        total={countries.length}
-        value={filters.region}
-        onChange={(region) => update({ region })}
-      />
-
-      <p role="status" className="text-sm text-ink-muted">
-        {isFiltered
-          ? `${visible.length} of ${pluralize(countries.length, "country", "countries")}`
-          : pluralize(countries.length, "country", "countries")}
-      </p>
-
-      {visible.length > 0 ? (
-        <CountryGrid countries={visible} />
-      ) : (
-        <EmptyState
-          icon={<SearchX />}
-          title="No countries match your search"
-          description="Check the spelling, or search by capital or three-letter code instead."
-          action={
-            <Button
-              variant="secondary"
-              onClick={() => setFilters({ ...DEFAULT_FILTERS, sort: filters.sort })}
-            >
-              Clear search and filters
-            </Button>
-          }
+      <div className="mt-10 space-y-10">
+        <RegionFilter
+          regions={regions}
+          total={countries.length}
+          value={filters.region}
+          onChange={(region) => update({ region })}
         />
-      )}
+
+        <p role="status" className="text-center text-sm text-ink-muted sm:text-left">
+          {isFiltered
+            ? `${visible.length} of ${pluralize(countries.length, "country", "countries")}`
+            : pluralize(countries.length, "country", "countries")}
+        </p>
+
+        {visible.length > 0 ? (
+          <CountryGrid countries={visible} />
+        ) : (
+          <CtaPanel
+            headingLevel="h2"
+            title="No countries match your search"
+            description="Check the spelling, or search by capital or three-letter code instead."
+            action={
+              <Button onClick={() => setFilters({ ...DEFAULT_FILTERS, sort: filters.sort })}>
+                Clear search and filters
+              </Button>
+            }
+          />
+        )}
+      </div>
     </div>
   );
 }
