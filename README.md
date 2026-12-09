@@ -1,183 +1,39 @@
 # Country Explorer
-## Sobre a Aplicação
 
-O **Country Explorer** é uma aplicação web desenvolvida em Next.js que permite aos usuários explorar informações sobre países do mundo. A aplicação oferece funcionalidades de busca, visualização de detalhes de países e gerenciamento de favoritos.
+Explore os países do mundo: busque por nome, capital ou código, filtre por região, abra a página de cada país (bandeira e suas cores, idiomas, moedas, fusos e vizinhos) e guarde os seus favoritos.
 
-### Acesse o projeto
+🌐 **Demo:** <https://countriexplorer.netlify.app/>
 
-🌐 **Demo Online**: [https://countriexplorer.netlify.app/](https://countriexplorer.netlify.app/)
+## Funcionalidades
 
-## Sumário
+- **Lista de países** renderizada no servidor, com busca que ignora acentos (nome, nome oficial, capital ou código), filtro por região e ordenação por nome ou população
+- **Filtros na URL** (`/countries?q=brasil&region=Americas`), prontos para compartilhar
+- **Página do país** com fatos, faixa com as cores da bandeira, vizinhos com links e links externos
+- **Favoritos** salvos no navegador, sincronizados entre abas, com "desfazer" ao remover
+- **Acessível**: navegação completa pelo teclado, rótulos para leitores de tela e contraste verificado nos testes
+- **Modo escuro** automático, seguindo o sistema
 
-- [Instalação](#instalação)
-- [Documentação](#documentação)
+## Stack
 
-## Instalação
+Next.js 16 (App Router, Server Components) · React 19 · TypeScript · Tailwind CSS v4 · TanStack Query · zod · sonner · Vitest + Testing Library · Storybook 11 · GitHub Actions · Docker
 
-### Docker
+Os dados vêm da [REST Countries v5](https://restcountries.com/docs).
 
-A aplicação está configurada para rodar no docker.
+## Começando
 
-Para iniciar em ambiente Linux/MacOs, execute o comando:
-
-```
-npm run makefile
-```
-
-Para iniciar em ambiente Windows, execute o comando:
-
-```
-npm run makefile-win
-```
-
-### Local
-
-Para rodar localmente, precisamos primeiro instalar as dependências:
-
-```
+```bash
 npm install
+cp .env.example .env.local   # coloque sua RESTCOUNTRIES_API_KEY
+npm run dev
 ```
 
-Após isso, criar o arquivo `.env` e configurar as variáveis de ambiente:
-
-```
-NEXT_PUBLIC_API_URL=your-api-url.com.br
-```
-
-### Makefile
-
-Os arquivos executáveis makefile possuem passos que podem ser comentados para atender cada situação, como parar o container, remover o container, remover a imagem e rebuildar a imagem.
-
-#### Parar o container
-
-Para parar o container, execute o comando:
-
-```
-docker stop country-explorer-frontend-container
-```
-
-#### Remover o container
-
-Caso queira remover o container, execute o comando:
-
-```
-docker rm -f country-explorer-frontend-container
-```
-
-#### Remover a imagem
-
-Para remover a imagem, execute o comando:
-
-```
-docker rmi country-explorer-frontend
-```
-
-#### Rebuildar a imagem
-
-Para rebuildar a imagem, execute o comando:
-
-```
-docker build -t country-explorer-frontend --no-cache .
-```
-
-#### Iniciar o container
-
-Para iniciar o container, execute o comando:
-
-```
-docker run --name country-explorer-frontend-container -p 3000:3000 country-explorer-frontend
-```
+Sem a chave, o app roda com a chave demo da REST Countries, que devolve apenas um país de exemplo.
 
 ## Documentação
 
-### Funcionalidades Principais
-
-- **Listagem de Países**: Visualize todos os países disponíveis com informações básicas
-- **Busca Inteligente**: Pesquise países por nome com debounce de 300ms
-- **Detalhes do País**: Acesse informações detalhadas de cada país
-- **Sistema de Favoritos**: Adicione e remova países dos seus favoritos
-- **Persistência Local**: Seus favoritos são salvos no localStorage do navegador
-
-### Tecnologias Utilizadas
-
-- **Next.js 15.3.3**: Framework React com App Router
-- **React 19**: Biblioteca para interface do usuário
-- **TypeScript**: Tipagem estática para JavaScript
-- **Sass**: Pré-processador CSS para estilização
-- **Axios**: Cliente HTTP para requisições à API
-- **Lucide React**: Biblioteca de ícones
-- **Docker**: Containerização da aplicação
-
-## Arquitetura da Aplicação
-
-### Fluxo de Dados
-
-1. **Busca de Países**: 
-   - O usuário digita no campo de busca
-   - O hook `useDebounce` aguarda 300ms após parar de digitar
-   - A função `getCountries` é chamada com o termo de busca
-   - Os dados são obtidos da API externa via Axios
-   - Os países são exibidos em cards na interface
-
-2. **Visualização de Detalhes**:
-   - O usuário clica em um card de país
-   - É redirecionado para `/country/[code]`
-   - A função `getCountryByCode` busca dados detalhados do país
-   - As informações são exibidas no componente `CountryDetail`
-
-3. **Sistema de Favoritos**:
-   - Utiliza Context API do React para gerenciamento de estado global
-   - Os favoritos são persistidos no localStorage
-   - Hook `useFavorites` fornece métodos para adicionar/remover favoritos
-   - Estado é sincronizado automaticamente entre todas as páginas
-
-### Componentes Principais
-
-#### CountryList
-- Exibe a lista de países em formato de cards
-- Gerencia cliques para navegação e favoritos
-- Mostra estado de loading e mensagens de erro
-
-#### CountryDetail
-- Apresenta informações detalhadas de um país específico
-- Inclui bandeira, capital, região, população, área e idiomas
-
-#### FavoriteList
-- Lista todos os países favoritados pelo usuário
-- Permite remoção de favoritos
-- Exibe mensagem quando não há favoritos
-
-#### Header
-- Navegação principal da aplicação
-- Links para Countries e Favorites
-
-### Hooks Customizados
-
-#### useCountryList
-- Gerencia estado de loading, dados e erros para listagem de países
-- Fornece função `fetchCountries` para buscar dados
-
-#### useDebounce
-- Implementa debounce para otimizar requisições de busca
-- Aguarda 300ms após o usuário parar de digitar
-
-#### useFavorites
-- Gerencia estado global dos favoritos via Context API
-- Fornece métodos para adicionar e remover favoritos
-- Sincroniza com localStorage automaticamente
-
-### Integração com API Externa
-
-A aplicação consome dados de uma API externa configurada via variável de ambiente `NEXT_PUBLIC_API_URL`. As principais operações são:
-
-- `GET /all` - Lista todos os países
-- `GET /name/{name}` - Busca países por nome
-- `GET /alpha/{code}` - Obtém país específico por código
-
-### Estados da Aplicação
-
-- **Loading**: Exibido durante carregamento de dados
-- **Error**: Mostra mensagens de erro quando a API falha
-- **Empty**: Indica quando não há resultados ou favoritos
-- **Success**: Exibe dados quando tudo funciona corretamente
-
+- [Como rodar, scripts, Docker e deploy](docs/getting-started.md)
+- [Arquitetura, fluxo de dados e estrutura de pastas](docs/architecture.md)
+- [Glossário do domínio](GLOSSARY.md)
+- [Decisões de arquitetura (ADRs)](docs/adr)
+- Componentes: `npm run storybook`
+- [Histórico de mudanças](CHANGELOG.md)
