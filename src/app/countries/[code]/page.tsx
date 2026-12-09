@@ -2,7 +2,11 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCountriesByCodes, getCountryByCode } from "@/features/countries/api/queries";
+import {
+  getAllCountries,
+  getCountriesByCodes,
+  getCountryByCode,
+} from "@/features/countries/api/queries";
 import { CountryDetails } from "@/features/countries/components/country-details";
 import { toSummary } from "@/features/countries/types";
 
@@ -28,20 +32,25 @@ export default async function CountryPage({ params }: PageProps<"/countries/[cod
   const country = await getCountryByCode(code);
   if (!country) notFound();
 
-  const neighbours = (await getCountriesByCodes(country.borders))
-    .map(toSummary)
-    .sort((a, b) => a.name.localeCompare(b.name, "en"));
+  const [bordering, all] = await Promise.all([
+    getCountriesByCodes(country.borders),
+    getAllCountries(),
+  ]);
+  const neighbours = bordering.map(toSummary).sort((a, b) => a.name.localeCompare(b.name, "en"));
+  const regionPeers = all.filter(
+    (other) => other.region === country.region && other.code !== country.code,
+  ).length;
 
   return (
     <>
       <Link
         href="/countries"
-        className="mb-8 inline-flex items-center gap-2 rounded-md text-sm font-medium text-ink-muted hover:text-ink"
+        className="mb-6 inline-flex items-center gap-2 rounded-md text-sm font-medium text-ink-muted hover:text-ink"
       >
         <ArrowLeft aria-hidden className="size-4" />
         All countries
       </Link>
-      <CountryDetails country={country} neighbours={neighbours} />
+      <CountryDetails country={country} neighbours={neighbours} regionPeers={regionPeers} />
     </>
   );
 }
