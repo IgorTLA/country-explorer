@@ -3,6 +3,12 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    image: country-explorer-frontend
     container_name: country-explorer-frontend
     ports:
       - "3000:3000"
+    # RESTCOUNTRIES_API_KEY vem do .env.local (opcional: sem ele, usa a chave demo).
+    env_file:
+      - path: .env.local
+        required: false
+    restart: unless-stopped
