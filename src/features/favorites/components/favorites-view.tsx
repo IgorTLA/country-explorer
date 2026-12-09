@@ -1,9 +1,10 @@
 "use client";
 
-import { RotateCcw, Star } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
 import { Button, buttonClasses } from "@/components/ui/button";
+import { CtaPanel } from "@/components/ui/cta-panel";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CountryGrid } from "@/features/countries/components/country-grid";
@@ -38,9 +39,9 @@ export function FavoritesView() {
 
   if (!isClient || (codes.length > 0 && isPending)) {
     return (
-      <div aria-busy className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div aria-busy className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
         {Array.from({ length: 4 }, (_, index) => (
-          <Skeleton key={index} className="aspect-[4/5] rounded-lg" />
+          <Skeleton key={index} className="aspect-[4/5] rounded-card" />
         ))}
         <span className="sr-only">Loading favorites…</span>
       </div>
@@ -49,8 +50,8 @@ export function FavoritesView() {
 
   if (codes.length === 0) {
     return (
-      <EmptyState
-        icon={<Star />}
+      <CtaPanel
+        role="status"
         title="No favorites yet"
         description="Tap the star on any country to keep it here for later."
         action={
