@@ -26,8 +26,8 @@ export function SiteNav() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-10 items-center gap-2 rounded-md px-3 text-sm font-medium text-ink-muted transition-colors hover:text-ink",
-                  active && "bg-sea-soft text-ink",
+                  "flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-ink-muted transition-colors hover:text-ink",
+                  active && "bg-sage-soft font-semibold text-ink",
                 )}
               >
                 {label}
