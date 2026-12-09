@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+ * Tokens do Country Explorer (rebrand "poster de trilha").
+ * Paleta tirada de uma serigrafia de montanha ao pôr do sol: papel creme,
+ * colinas em sálvia, silhueta verde-floresta e um sol mostarda.
+ * Fonte da verdade: style guide em docs/design-system.md e no artefato.
+ */
+@theme {
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-public-sans), ui-sans-serif, sans-serif;
+
+  /* Fundo e texto */
+  --color-paper: #f3f1e7;
+  --color-surface: #fbfaf4;
+  --color-ink: #1e3324;
+  --color-ink-muted: #4f5e50;
+  --color-line: #d9dccb;
+  --color-line-strong: #9aa68c;
+
+  /* Ação em fundos claros (links, foco, seleção) */
+  --color-moss: #2f5d3c;
+
+  /* Painéis escuros, rodapé, botões secundários e sobreposições */
+  --color-forest: #1f3a29;
+  --color-forest-strong: #2e4f37;
+  --color-on-forest: #f3f1e7;
+
+  /* Decoração (nunca texto) */
+  --color-sage: #7e9c74;
+  --color-sage-mist: #b9c9ae;
+  --color-sage-soft: #e3eadb;
+  --color-hero: #e9ecdc;
+
+  /* Destaque: um botão principal por tela e as estrelas de favorito */
+  --color-sun: #e8a33d;
+  --color-sun-strong: #d48f2a;
+  --color-on-sun: #1e3324;
+  --color-sun-soft: #fbebcf;
+
+  --color-danger: #a3362b;
+
+  --radius-card: 20px;
+  --radius-panel: 32px;
+
+  --shadow-float: 0 12px 32px -12px rgb(30 51 36 / 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #111a14;
+    --color-surface: #18261c;
+    --color-ink: #eef0e4;
+    --color-ink-muted: #a9b6a3;
+    --color-line: #2c3d30;
+    --color-line-strong: #4a6450;
+    --color-moss: #a7c79a;
+    --color-sage-mist: #3d5444;
+    --color-sage-soft: #22342a;
+    --color-hero: #1a2a1f;
+    --color-sun: #ebaa45;
+    --color-sun-strong: #f2bb62;
+    --color-sun-soft: #3a2e17;
+    --color-danger: #f08a7e;
+    --shadow-float: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-moss;
+  }
+
+  ::selection {
+    @apply bg-forest text-on-forest;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,20 +1,10 @@
 @echo off
+:: Recria a imagem e sobe o container com docker compose.
+:: A chave da API e lida do .env.local (veja .env.example).
 
-:: Para o container
-docker stop country-explorer-frontend
+docker compose down --remove-orphans
+docker compose build --no-cache
+docker compose up -d
 
-:: Remove o container
-docker rm -f  country-explorer-frontend
-
-:: Remove a imagem
-docker rmi country-explorer-frontend
-
-:: Build da nova imagem
-docker build -t country-explorer-frontend --no-cache .
-
-:: Inicia o container
-docker run --name country-explorer-frontend ^
-           -e NEXT_PUBLIC_API_URL="https://restcountries.com/v3.1" ^
-           -p 3000:3000 country-explorer-frontend
-
+echo Country Explorer rodando em http://localhost:3000
 pause
