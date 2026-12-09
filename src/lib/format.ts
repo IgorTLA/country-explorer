@@ -25,3 +25,8 @@ export function formatArea(km2: number | null): string {
 export function formatList(items: string[]): string {
   return items.length > 0 ? items.join(", ") : "—";
 }
+
+/** pluralize(1, "country", "countries") → "1 country". */
+export function pluralize(count: number, singular: string, plural: string): string {
+  return `${formatNumber(count)} ${count === 1 ? singular : plural}`;
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatArea, formatCompactNumber, formatList, formatNumber } from "./format";
+import { formatArea, formatCompactNumber, formatList, formatNumber, pluralize } from "./format";
 
 describe("formatCompactNumber", () => {
   it.each([
@@ -34,5 +34,13 @@ describe("formatList", () => {
   it("joins items or shows a dash", () => {
     expect(formatList(["English", "French"])).toBe("English, French");
     expect(formatList([])).toBe("—");
+  });
+});
+
+describe("pluralize", () => {
+  it("picks the singular or plural form", () => {
+    expect(pluralize(1, "country", "countries")).toBe("1 country");
+    expect(pluralize(0, "country", "countries")).toBe("0 countries");
+    expect(pluralize(1250, "country", "countries")).toBe("1,250 countries");
   });
 });
