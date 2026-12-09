@@ -17,7 +17,10 @@ export async function GET(request: NextRequest) {
   );
 
   if (codes.length > MAX_CODES) {
-    return NextResponse.json({ message: `At most ${MAX_CODES} codes per request` }, { status: 400 });
+    return NextResponse.json(
+      { message: `At most ${MAX_CODES} codes per request` },
+      { status: 400 },
+    );
   }
   if (codes.length === 0) {
     return NextResponse.json({ countries: [] });
